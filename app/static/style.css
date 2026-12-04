@@ -10,8 +10,20 @@
     --accent: #6aa5ee; --accent-text: #0b1420;
     --ok: #6fd69b; --ok-bg: #12301f; --warn: #f0c565; --warn-bg: #352a0f; --bad: #ff8d86; --bad-bg: #3a1614;
     --pred: #6aa5ee; --real: #f0a35e; --band: rgba(106, 165, 238, .18); --grid: #243447;
+    color-scheme: dark;
   }
 }
+:root[data-theme="dark"] {
+  --bg: #0f1620; --panel: #172230; --text: #e6edf5; --muted: #9bacbf; --line: #2a3a4d;
+  --accent: #6aa5ee; --accent-text: #0b1420;
+  --ok: #6fd69b; --ok-bg: #12301f; --warn: #f0c565; --warn-bg: #352a0f; --bad: #ff8d86; --bad-bg: #3a1614;
+  --pred: #6aa5ee; --real: #f0a35e; --band: rgba(106, 165, 238, .18); --grid: #243447;
+  color-scheme: dark;
+}
+.top .wrap { position: relative; }
+.theme-toggle { position: absolute; top: 0; right: 16px; font: inherit; font-size: .88rem; cursor: pointer; background: none; color: var(--text); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; }
+.theme-toggle:hover { border-color: var(--accent); }
+@media (max-width: 560px) { .theme-toggle { position: static; margin-top: 8px; } }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
 .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
