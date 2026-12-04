@@ -5,11 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Predictor de vida útil de motores</title>
   <meta name="description" content="Estimación de la vida útil restante (RUL) de motores turbofán con datos NASA C-MAPSS FD001.">
-  <link rel="stylesheet" href="style.css?v=7">
+  <script>
+    try { var t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
   <header class="top">
     <div class="wrap">
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Cambiar entre modo claro y oscuro"></button>
       <h1>Predictor de vida útil restante</h1>
       <p class="sub" id="sub">Motores turbofán · NASA C-MAPSS FD001 y FD003</p>
       <nav class="nav" aria-label="Secciones">
@@ -199,6 +203,27 @@
       Los umbrales del estado son de referencia. <span id="foot-metrics"></span></p>
   </main>
 
+  <script>
+    (function () {
+      var root = document.documentElement, btn = document.getElementById("theme-toggle");
+      function current() {
+        return root.getAttribute("data-theme") ||
+          (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      }
+      function paint() {
+        var dark = current() === "dark";
+        btn.textContent = dark ? "☀️ Modo claro" : "🌙 Modo oscuro";
+        btn.setAttribute("aria-pressed", dark);
+      }
+      btn.addEventListener("click", function () {
+        var next = current() === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        try { localStorage.setItem("theme", next); } catch (e) {}
+        paint();
+      });
+      paint();
+    })();
+  </script>
   <script src="app.js?v=7"></script>
   <script src="sensors.js?v=7"></script>
 </body>
